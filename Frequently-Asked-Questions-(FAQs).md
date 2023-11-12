@@ -28,4 +28,4 @@ Tenacity [currently does not support ASIO integration](https://lists.sr.ht/~tena
 
 ## Can I build this on Linux or Mac?
 
-Well, sure, but Linux and Mac builds will never have ASIO support because [ASIO is a Windows-only audio API](https://www.bluskysoftware.com/audacity/asio-and-audacity/). Your new Linux build would have no new features over stock Audacity, and in fact would likely have issues. If you're using Linux or Mac, you're better off just using stock Audacity (or better yet, [Tenacity](https://tenacityaudio.org/) 😀).
+You can try, but there's no reason to because Linux and Mac builds will never have ASIO support. [ASIO is a Windows-only audio API](https://www.bluskysoftware.com/audacity/asio-and-audacity/). Your new Linux build would have no new features over stock Audacity, and in fact would likely have issues. If you're using Linux or Mac, you're better off just using stock Audacity (or better yet, [Tenacity](https://tenacityaudio.org/) 😀).
