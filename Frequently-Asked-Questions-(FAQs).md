@@ -25,3 +25,7 @@ tl;dr: Audacity MAY tell the truth if they say they don't do anything with the d
 ## What about Tenacity? It was released after Audacity 3.0.2. Why not fork that instead?
 
 Tenacity [currently does not support ASIO integration](https://lists.sr.ht/~tenacity/tenacity-discuss/%3C003901d930e8%24cebed8a0%246c3c89e0%24%40comcast.net%3E). The answer to this question is subject to change if Tenacity does eventually get ASIO support (or more specifically, the ability to have users integrate it themselves since Tenacity can't distribute ASIO builds for the same reason that Audacity can't).
+
+## Can I build this on Linux or Mac?
+
+Well, sure, but Linux and Mac builds will never have ASIO support because [ASIO is a Windows-only audio API](https://www.bluskysoftware.com/audacity/asio-and-audacity/). Your new Linux build would have no new features over stock Audacity, and in fact would likely have issues. If you're using Linux or Mac, you're better off just using stock Audacity (or better yet, Tenacity 😀).
