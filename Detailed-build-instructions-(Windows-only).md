@@ -16,7 +16,12 @@ Official instructions for building Audacity (3.0.2) could formerly be found at t
 * https://github.com/audacity/audacity/blob/ba90a562c2d7fe10e8b6596803e5811189bdd1c8/BUILDING.md
   * For reasons beyond my understanding, the BUILDING.md instructions for using the CMake GUI never worked (despite CMake working on other similar open source projects), which is why I based my own instructions on the build.txt information.
 
-Period release information for Audacity 3.0.2 can be found here:
+Period release information for Audacity 3.0.2 can (or could) be found here:
+
+* [https://www.audacityteam.org/download/windows/](https://web.archive.org/web/20210725054630/https://www.audacityteam.org/download/windows/)
+* [https://www.audacityteam.org/audacity-3-0-2-released/](https://web.archive.org/web/20230720152554/https://www.audacityteam.org/audacity-3-0-2-released/)
+* [https://wiki.audacityteam.org/wiki/Release_Notes_3.0.2](https://web.archive.org/web/20221123144758/https://wiki.audacityteam.org/wiki/Release_Notes_3.0.2)
+* https://github.com/audacity/audacity/releases/tag/Audacity-3.0.2
 
 ### Prerequisites
 
