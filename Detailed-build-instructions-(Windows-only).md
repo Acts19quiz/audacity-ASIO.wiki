@@ -25,7 +25,8 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 
 ## Prerequisites
 
-* Have a Windows operating system ([ASIO support is Windows-only](https://www.bluskysoftware.com/audacity/asio-and-audacity/)).
+* Have a Windows operating system ([ASIO support is Windows-only](https://www.bluskysoftware.com/audacity/asio-and-audacity/)). Window 7 SP1 is the minimum for [Visual Studio 2019](https://learn.microsoft.com/en-us/visualstudio/releases/2019/system-requirements), and Windows 10 64-bit is the minimum for [Visual Studio 2022](https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements).
+  * NOTE: Microsoft says Windows 10 Enterprise LTSC isn't supported, but this is false.
 * Install [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/) (2019 or later).
   * IMPORTANT: After downloading but before clicking "Install", make sure to scroll down in the "Workloads" window and check "Desktop development with C++".
   * You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
@@ -51,7 +52,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 3. Select `C:\Code\wxwidgets\build\msw\wx_vc16.sln`, or `wx_vc16.sln` wherever you extracted the wxWidgets-Audacity source.
 4. Change the build type from "Debug" to "DLL Release".
 5. Select "Build", then "Build Solution".
-   * If everything goes well, the final line in the console should be `========== Build: 24 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========`.
+   * If everything goes well, the final line in the console should be:<br/>`========== Build: 24 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========`.
 
 ### More Setup
 
