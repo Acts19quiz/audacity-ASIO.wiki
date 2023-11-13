@@ -61,3 +61,82 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 4. In the lower "System variables" field, Click "New...".
 5. "Variable name:" should be `ASIOSDK_DIR`, and "Variable value:" should be `C:\Code\asiosdk_2.3.3_2019-06-14`. Click "OK".
 6. Repeat the process, this time with `WXWIN` and `C:\Code\wxwidgets`.
+
+### Building Audacity
+
+1. Start Visual Studio. This time, if presented with the same welcome screen as before, select "Continue without code" instead of "Open a project or solution". From here, go to "File>Open>CMake...".
+2. Navigate to and open `C:\Code\audacity-ASIO\CMakeLists.txt`.
+3. Wait for the bottom console to get finished loading. When it's done, you will likely see errors in the bottom console. This is okay for now. When the "CMake in Visual Studio" page loads, click "Open the CMake Settings Editor".
+   * If the "CMake in Visual Studio" page doesn't load for whatever reason, continue by going to the top Visual Studio toolbar and clicking "Project>CMake Settings".
+4. On the CMake Settings (`CMakeSettings.json`) screen, click the green + under "Configurations", then select "x86-Release".
+5. Change "Configuration type:" to "Release".
+6. Scroll all the way to the bottom, and select "Show advanced settings".
+7. Change "CMake generator:" to "Visual Studio 16 2019" (if using VS2019), "Visual Studio 17 2022" (if using VS2022), or whatever is applicable.
+8. Scroll back up, and click "Save and generate CMake cache to load variables" until a dialog pops up asking, "Reload CMakeSettings.json?". Click "Yes".
+9. When the "Output" console at the bottom is done, click "Edit JSON". Click "Save" on the following dialogue box (if one shows up).
+10. You should see something that looks like this:
+```
+{
+    "configurations": [
+        {
+            "name": "x64-Debug",
+            "generator": "Ninja",
+            "configurationType": "Debug",
+            "inheritEnvironments": [ "msvc_x64_x64" ],
+            "buildRoot": "${projectDir}\\out\\build\\${name}",
+            "installRoot": "${projectDir}\\out\\install\\${name}",
+            "cmakeCommandArgs": "",
+            "buildCommandArgs": "",
+            "ctestCommandArgs": ""
+        },
+        {
+            "name": "x86-Release",
+            "generator": "Visual Studio 16 2019",
+            "configurationType": "Release",
+            "buildRoot": "${projectDir}\\out\\build\\${name}",
+            "installRoot": "${projectDir}\\out\\install\\${name}",
+            "cmakeCommandArgs": "",
+            "buildCommandArgs": "",
+            "ctestCommandArgs": "",
+            "inheritEnvironments": [ "msvc_x86" ]
+        }
+    ]
+}
+```
+11. Make the following change by copying the "variables" section and pasting it into your current `CMakeSettings.json` like so:
+```
+{
+    "configurations": [
+        {
+            "name": "x64-Debug",
+            "generator": "Ninja",
+            "configurationType": "Debug",
+            "inheritEnvironments": [ "msvc_x64_x64" ],
+            "buildRoot": "${projectDir}\\out\\build\\${name}",
+            "installRoot": "${projectDir}\\out\\install\\${name}",
+            "cmakeCommandArgs": "",
+            "buildCommandArgs": "",
+            "ctestCommandArgs": ""
+        },
+        {
+            "name": "x86-Release",
+            "generator": "Visual Studio 16 2019",
+            "configurationType": "Release",
+            "buildRoot": "${projectDir}\\out\\build\\${name}",
+            "installRoot": "${projectDir}\\out\\install\\${name}",
+            "cmakeCommandArgs": "",
+            "buildCommandArgs": "",
+            "ctestCommandArgs": "",
+            "inheritEnvironments": [ "msvc_x86" ],
+            "variables": [
+                {
+                    "name": "audacity_has_asio_support",
+                    "value": "true",
+                    "type": "BOOL"
+                }
+            ]
+        }
+    ]
+}
+```
+12. If you see `C++ IntelliSense information may be out of date, generate the CMake cache to refresh.`, click "Generate".
