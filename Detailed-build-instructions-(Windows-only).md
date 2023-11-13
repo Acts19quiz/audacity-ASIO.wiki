@@ -74,7 +74,8 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 6. Scroll all the way to the bottom, and select "Show advanced settings".
 7. Change "CMake generator:" to "Visual Studio 16 2019" (if using VS2019), "Visual Studio 17 2022" (if using VS2022), or whatever is applicable.
 8. Scroll back up, and click "Save and generate CMake cache to load variables" until a dialog pops up asking, "Reload CMakeSettings.json?". Click "Yes".
-9. When the "Output" console at the bottom is done, click "Edit JSON". Click "Save" on the following dialogue box (if one shows up).
+9. When the "Output" console at the bottom is done, click "Edit JSON".
+   * Click "Save" on the following dialogue box (if one shows up).
 10. You should see something that looks like this:
 ```
 {
@@ -140,4 +141,5 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
     ]
 }
 ```
-12. If you see `C++ IntelliSense information may be out of date, generate the CMake cache to refresh.`, click "Generate".
+12. Click "Save" (🖪) or press `Ctrl + S`.
+13. If you see `C++ IntelliSense information may be out of date, generate the CMake cache to refresh.`, click "Generate".
