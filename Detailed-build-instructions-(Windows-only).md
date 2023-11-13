@@ -1,6 +1,6 @@
-## Detailed build instructions (Windows only)
+# Detailed build instructions (Windows only)
 
-(tl;dr: If you want to skip the history lesson and just get right to it, go to [#prerequisites](#prerequisites).)
+**(tl;dr: If you want to skip the history lesson and just get right to it, go to [#prerequisites](#prerequisites).)**
 
 Yes, I am aware that Audacity has an official Wiki (well, _had_, as the Wiki was removed entirely and https://wiki.audacityteam.org/ now redirects to https://support.audacityteam.org/troubleshooting/missing-features#audacity-wiki – oops!) both with normal build instructions, as well as instructions on how to make a build with ASIO support. As a matter of fact, there are several such Wikis and/or build pages—and that's why this is here, to boil everything down and list step-by-step everything I had to do exactly to the letter. I hope this will be useful, as no such guide to this date is constructed this way. This is all of the information I gleamed from untangling the several different guides Audacity has put out, as well as information I had to learn on my own.
 
@@ -23,6 +23,41 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 * [https://wiki.audacityteam.org/wiki/Release_Notes_3.0.2](https://web.archive.org/web/20221123144758/https://wiki.audacityteam.org/wiki/Release_Notes_3.0.2)
 * https://github.com/audacity/audacity/releases/tag/Audacity-3.0.2
 
-### Prerequisites
+## Prerequisites
 
 * Have a Windows operating system ([ASIO support is Windows-only](https://www.bluskysoftware.com/audacity/asio-and-audacity/)).
+* Install [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/) (2019 or later).
+  * IMPORTANT: After downloading but before clicking "Install", make sure to scroll down in the "Workloads" window and check "Desktop development with C++".
+  * You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
+* Git (this can be installed as part of the Visual Studio installation process, or you can find it by itself [here](https://gitforwindows.org/))
+* The [ASIO SDK](https://www.steinberg.net/asiosdk).
+
+## Instructions
+
+### Getting Started
+
+1. Start "Git Bash" (it should be a newly installed program and show up in a taskbar search).
+2. We'll now be downloading wxWidgets-Audacity and Audacity. Decide on a place where you want these things to be installed, ideally on a SSD. For the purposes of this guide, we'll be using `C:\Code`.
+3. Execute the following sequence of commands:
+   1. `cd "C:/Code"` (substitute this directory for whatever directory you've set aside for these downloads)
+   2. `git clone --depth 1 --branch v3.1.3-audacity --recurse-submodules https://github.com/audacity/wxwidgets`
+   3. `git clone --depth 1 https://github.com/Acts19quiz/audacity-ASIO`
+4. Extract the content of the ASIO SDK .zip file (presently `asiosdk_2.3.3_2019-06-14.zip`; substitute a new file name here and elsewhere if Steinberg updates it) into wherever you're putting everything else. If you're using Windows Explorer to do this, make sure to delete `\asiosdk_2.3.3_2019-06-14` from the destination. If you're using 7-zip or similar, select "Extract Here".
+
+### Building wxWidgets-Audacity
+
+1. Start Visual Studio.
+2. Click "Open a project or solution".
+3. Select `C:\Code\wxwidgets\build\msw\wx_vc16.sln`, or `wx_vc16.sln` wherever you extracted the wxWidgets-Audacity source.
+4. Change the build type from "Debug" to "DLL Release".
+5. Select "Build", then "Build Solution".
+   * If everything goes well, the final line in the console should be `========== Build: 24 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========`.
+
+### More Setup
+
+1. Press `⊞ + R` to bring up the "Run" program.
+2. Execute `explorer shell:::{BB06C0E4-D293-4f75-8A90-CB05B6477EEE}`.
+3. Go to "Advanced system settings", then "Environment Variables...".
+4. In the lower "System variables" field, Click "New...".
+5. "Variable name:" should be `ASIOSDK_DIR`, and "Variable value:" should be `C:\Code\asiosdk_2.3.3_2019-06-14`. Click "OK".
+6. Repeat the process, this time with `WXWIN` and `C:\Code\wxwidgets`.
