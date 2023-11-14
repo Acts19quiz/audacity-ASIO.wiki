@@ -26,11 +26,13 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 ## Prerequisites
 
 * Have a Windows operating system ([ASIO support is Windows-only](https://www.bluskysoftware.com/audacity/asio-and-audacity/)). Window 7 SP1 is the minimum for [Visual Studio 2019](https://learn.microsoft.com/en-us/visualstudio/releases/2019/system-requirements), and Windows 10 64-bit is the minimum for [Visual Studio 2022](https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements).
-  * NOTE: Microsoft says Visual Studio doesn't support Windows 10 Enterprise LTSC, but this is false. [Windows 10 LTSC](https://www.reddit.com/r/sysadmin/comments/afvw2k/windows_10_ltsc_licensing/) ([formerly LTSB](https://www.thurrott.com/forums/microsoft/windows/thread/ltsc-2018-evaluation-is-out)) provides [more user](https://jtm.gg/why-ltsc-is-a-good-choice/) and [data privacy control](https://tinyapps.org/blog/201811300700_windows_10_ltsc.html) than 10 Home, Pro, or even regular Enterprise. Microsoft has a vested business interest (collecting large amounts of telemetry, pushing obstructive ads for pay-to-win mobile games, etc.) in the vast majority of people not using it. It exists to satisfy the demands of enterprise businesses that might take their money elsewhere if their requests and business needs aren't met. It's perfectly suitable (and preferable) for home use, including building (and using) Audacity.
+  * NOTE: Microsoft says Visual Studio doesn't support Windows 10 Enterprise LTSC, but this is false information. [Windows 10 LTSC](https://www.reddit.com/r/sysadmin/comments/afvw2k/windows_10_ltsc_licensing/) ([formerly LTSB](https://www.thurrott.com/forums/microsoft/windows/thread/ltsc-2018-evaluation-is-out)) provides [more user](https://jtm.gg/why-ltsc-is-a-good-choice/) and [data privacy control](https://tinyapps.org/blog/201811300700_windows_10_ltsc.html) than 10 Home, Pro, or even regular Enterprise. Microsoft has a vested business interest (collecting large amounts of telemetry, pushing obstructive ads for pay-to-win mobile games, etc.) in the vast majority of people not using it. It exists to satisfy the demands of enterprise businesses that might take their money elsewhere if their requests and business needs aren't met. It's perfectly suitable (and preferable) for home use, including building (and using) Audacity.
 * Install [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/) (2019 or later).
   * IMPORTANT: After downloading but before clicking "Install", make sure to scroll down in the "Workloads" window and check "Desktop development with C++".
   * You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
-* Git (this can be installed as part of the Visual Studio installation process, or you can find it by itself [here](https://gitforwindows.org/))
+* Git (this can be installed as part of the Visual Studio installation process, or you can find it by itself [here](https://gitforwindows.org/)).
+* [Python 3](https://www.python.org/downloads/) (or higher).
+  * IMPORTANT: You need to check "Add python.exe to PATH" (why this isn't the default for a development language is anyone's guess). You can now click "Install Now" (or "Customize installation" if you want to tweak settings a bit).
 * The [ASIO SDK](https://www.steinberg.net/asiosdk).
 
 ## Instructions
@@ -56,8 +58,8 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 
 ### More Setup
 
-1. Press `⊞ + R` to bring up the "Run" program.
-2. Execute `explorer shell:::{BB06C0E4-D293-4f75-8A90-CB05B6477EEE}`.
+1. On your keyboard, press `⊞ + R` to bring up the "Run" program.
+2. Type (or copy/paste) `explorer shell:::{BB06C0E4-D293-4f75-8A90-CB05B6477EEE}`.
 3. Go to "Advanced system settings", then "Environment Variables...".
 4. In the lower "System variables" field, Click "New...".
 5. "Variable name:" should be `ASIOSDK_DIR`, and "Variable value:" should be `C:\Code\asiosdk_2.3.3_2019-06-14`. Click "OK".
@@ -67,16 +69,14 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 
 1. Start Visual Studio. This time, if presented with the same welcome screen as before, select "Continue without code" instead of "Open a project or solution". From here, go to "File>Open>CMake...".
 2. Navigate to and open `C:\Code\audacity-ASIO\CMakeLists.txt`.
-3. Wait for the bottom console to get finished loading. When it's done, you'll see `CMake Error` in the bottom console. This is okay for now. When the "CMake in Visual Studio" page loads, click "Open the CMake Settings Editor".
+3. When the "CMake in Visual Studio" page loads, click "Open the CMake Settings Editor".
    * If the "CMake in Visual Studio" page doesn't load for whatever reason, continue by going to the top Visual Studio toolbar and clicking "Project>CMake Settings".
-4. Again, wait for it to finish loading and display `CMake Error` in the bottom console. On the CMake Settings (`CMakeSettings.json`) screen, click the green + under "Configurations", then select "x86-Release".
-5. Change "Configuration type:" to "Release".
-6. Scroll all the way to the bottom, and select "Show advanced settings".
-7. Change "CMake generator:" to "Visual Studio 16 2019" (if using VS2019), "Visual Studio 17 2022" (if using VS2022), or whatever is applicable.
-8. Scroll back up, and click "Save and generate CMake cache to load variables" until a dialog pops up asking, "Reload CMakeSettings.json?". Click "Yes".
-9. When the "Output" console at the bottom is done, click "Edit JSON".
-   * If another dialogue box shows up, click "Save".
-10. You should see something that looks like this:
+4. On the CMake Settings (`CMakeSettings.json`) screen, click the green + under "Configurations", then select "x86-Release".
+5. Scroll to the bottom, and select "Show advanced settings".
+6. Change "CMake generator:" to "Visual Studio 16 2019" (if using VS2019), "Visual Studio 17 2022" (if using VS2022), or whatever is applicable.
+7. Scroll to the top, and change "Configuration type:" to "Release".
+8. Click "Edit JSON". When it asks if you want to save changes, click "Save".
+9. You should see something that looks like this:
 ```
 {
     "configurations": [
@@ -100,12 +100,13 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
             "cmakeCommandArgs": "",
             "buildCommandArgs": "",
             "ctestCommandArgs": "",
-            "inheritEnvironments": [ "msvc_x86" ]
+            "inheritEnvironments": [ "msvc_x86" ],
+            "variables": []
         }
     ]
 }
 ```
-11. Make the following change by copying the "variables" section and pasting it into your current `CMakeSettings.json` like so:
+10. Make the following change by copying the "variables" section and pasting it into your current `CMakeSettings.json` like so:
 ```
 {
     "configurations": [
@@ -141,6 +142,10 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
     ]
 }
 ```
-12. Click "Save" (🖪) or press `Ctrl + S`.
-13. Change the build type from "x64-Debug" to "x86-Release".
-14. If you see `C++ IntelliSense information may be out of date, generate the CMake cache to refresh.`, click "Generate".
+11. Change the build type from "x64-Debug" to "x86-Release".
+    * If "x64-Debug" is the only option, let the bottom console finish until it says `CMake Error` with a red X (this step addresses this error). "x86-Release" should be an option at that point.
+12. Wait for the bottom console to finish with `1> CMake generation finished.`.
+13. Click "Build>Build All".
+14. Wait for the bottom console to finish. It might take a few minutes. If all goes well, it should end with:<br/>`Build All succeeded.`
+
+Congratulations, you have now built Audacity with ASIO support (and labeling)! Welcome to your (possibly first) foray into the world of programming and building software. It isn't as easy as it's made out to be. There are several undocumented idiosyncrasies that aren't in any steps or guides that will absolutely cause build failures, and you have to solve them on your own with experimentation—but that's why this guide exists.
