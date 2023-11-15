@@ -165,7 +165,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
      * https://github.com/greenshot/greenshot/blob/release/1.3/installer/innosetup/Languages/SerbianCyrillic.isl
      * https://github.com/greenshot/greenshot/blob/release/1.3/installer/innosetup/Languages/SerbianLatin.isl
 3. Copy the `Release` folder from `C:\Code\audacity-ASIO\out\build\x86-Release\bin` to `C:\Code\audacity-ASIO\win`.
-4. Download the [Audacity 3.0.2 manual](https://github.com/Acts19quiz/audacity-ASIO/files/13369083/Audacity-3.0.2-manual.zip), and extract the `manual` directory to `C:\Code\audacity-ASIO\help`.
+4. Download the [Audacity 3.0.2 manual](https://github.com/Acts19quiz/audacity-ASIO/files/13369083/Audacity-3.0.2-manual.zip), and copy the `manual` directory to `C:\Code\audacity-ASIO\help`.
 5. Launch Inno Setup.
 6. Select "Open an existing script file". Look for and open `C:\Code\audacity-ASIO\win\Inno_Setup_Wizard\audacity.iss`.
 7. Select "Build>Compile".
