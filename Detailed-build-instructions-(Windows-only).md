@@ -26,13 +26,14 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 ## Prerequisites
 
 * Have a Windows operating system ([ASIO support is Windows-only](https://www.bluskysoftware.com/audacity/asio-and-audacity/)). Window 7 SP1 is the minimum for [Visual Studio 2019](https://learn.microsoft.com/en-us/visualstudio/releases/2019/system-requirements), and Windows 10 64-bit is the minimum for [Visual Studio 2022](https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements).
-  * NOTE: Microsoft says Visual Studio doesn't support Windows 10 Enterprise LTSC, but this is false information (a.k.a, fake news). [Windows 10 LTSC](https://www.reddit.com/r/sysadmin/comments/afvw2k/windows_10_ltsc_licensing/) ([formerly LTSB](https://www.thurrott.com/forums/microsoft/windows/thread/ltsc-2018-evaluation-is-out)) provides [more user](https://jtm.gg/why-ltsc-is-a-good-choice/) and [data privacy control](https://tinyapps.org/blog/201811300700_windows_10_ltsc.html) than 10 Home, Pro, or even regular Enterprise. Microsoft has a vested business interest (collecting large amounts of telemetry, pushing obstructive ads for pay-to-win mobile games, etc.) in the vast majority of people not using it. It exists to satisfy the demands of enterprise businesses that might take their money elsewhere if their requests and business needs aren't met. It's perfectly suitable (and preferable) for home use, including building (and using) Audacity.
+  * NOTE: Microsoft says Visual Studio doesn't support Windows 10 Enterprise LTSC, but this is false information. [Windows 10 LTSC](https://www.reddit.com/r/sysadmin/comments/afvw2k/windows_10_ltsc_licensing/) ([formerly LTSB](https://www.thurrott.com/forums/microsoft/windows/thread/ltsc-2018-evaluation-is-out)) provides [more user](https://jtm.gg/why-ltsc-is-a-good-choice/) and [data privacy control](https://tinyapps.org/blog/201811300700_windows_10_ltsc.html) than 10 Home, Pro, or even regular Enterprise. Microsoft has a vested business interest (collecting large amounts of telemetry, pushing obstructive ads for pay-to-win mobile games, etc.) in the vast majority of people not using it. It exists to satisfy the demands of enterprise businesses that might take their money elsewhere if their requests and business needs aren't met. It's perfectly suitable (and preferable, if you know where to get it…) for home use, including building (and using) Audacity.
 * Install [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/) (2019 or later).
   * IMPORTANT: After downloading but before clicking "Install", make sure to scroll down in the "Workloads" window and check "Desktop development with C++".
-  * You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
-* Git (this can be installed as part of the Visual Studio installation process, or you can find it by itself [here](https://gitforwindows.org/)).
-* [Python 3](https://www.python.org/downloads/) (or higher).
-  * IMPORTANT: You need to check "Add python.exe to PATH" (why this isn't the default for a development language is anyone's guess). You can now click "Install Now" (or "Customize installation" if you want to tweak settings a bit).
+  * IMPORTANT: You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
+    * You can skip this step if you've previously installed [Git](https://gitforwindows.org/)).
+  * IMPORTANT: "Python 3" is needed from "Individual components", as well. Search for it and select whichever one is the highest version number and matches your operating system architecture ("32-bit" or "64-bit").
+    * You can skip this step if you've previously installed [Python 3](https://www.python.org/downloads/). However, you need to check "Add python.exe to PATH" during installation (why this isn't the default for a development language is anyone's guess).
+    * If you don't know what system architecture is, go to Windows Search and search for "About your PC". Whatever number your "System type" is, that's what you need.
 * The [ASIO SDK](https://www.steinberg.net/asiosdk).
 
 ## Instructions
@@ -53,8 +54,8 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 2. Click "Open a project or solution".
 3. Select `C:\Code\wxwidgets\build\msw\wx_vc16.sln`, or `wx_vc16.sln` wherever you extracted the wxWidgets-Audacity source.
 4. Change the build type from "Debug" to "DLL Release".
-5. Select "Build", then "Build Solution".
-   * If everything goes well, the final line in the console should be:<br/>`========== Build: 24 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========`.
+5. Select "Build>Build Solution".
+   * If everything goes well, the final line in the bottom console should be:<br/>`========== Build: 24 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========`.
 
 ### More Setup
 
@@ -143,10 +144,10 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 }
 ```
 11. Change the build type from "x64-Debug" to "x86-Release".
-    * If "x64-Debug" is the only option, let the bottom console finish until it says `CMake Error` with a red X (this step addresses this error). "x86-Release" should be an option at that point.
-12. Wait for the bottom console to finish with `1> CMake generation finished.`.
+    * If "x64-Debug" is the only option, let the console finish until it says `CMake Error` with a red X (this step addresses this error). "x86-Release" should be an option at that point.
+12. Wait for the console to finish with `1> CMake generation finished.`.
 13. Click "Build>Build All".
-14. Wait for the bottom console to finish. It might take a few minutes. If all goes well, it should end with:<br/>`Build All succeeded.`
+14. Wait for the console to finish. It might take a few minutes. If all goes well, it should end with:<br/>`Build All succeeded.`
 
 Congratulations, you have now built Audacity with ASIO support (and labeling)! Welcome to your (possibly first) foray into the world of programming and building software. It isn't as easy as it's made out to be. There are several undocumented idiosyncrasies that aren't in any steps or guides that will absolutely cause build failures, and you have to solve them on your own with experimentation—but that's why this guide exists.
 
@@ -154,4 +155,4 @@ Navigate to `C:\Code\audacity-ASIO\out\build\x86-Release\bin\Release` to see the
 
 However, what if you wanted to have a fancy installer just like the real Audacity…?
 
-### OPTIONAL: Build the Installer
+### OPTIONAL: Building the Installer
