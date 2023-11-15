@@ -170,7 +170,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 6. Select "Open an existing script file". Look for and open `C:\Code\audacity-ASIO\win\Inno_Setup_Wizard\audacity.iss`.
 7. Select "Build>Compile".
 
-### Using Audacity-ASIO
+## Using Audacity-ASIO
 
 Congratulations, you have now built Audacity with ASIO support (and labeling)! Welcome to your (possibly first) foray into the world of programming and building software. It isn't as easy as it's made out to be. There are several undocumented idiosyncrasies that aren't in any steps or guides that will absolutely cause build failures, and you have to solve them on your own with experimentation—but that's why this guide exists.
 
