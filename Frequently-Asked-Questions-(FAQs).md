@@ -24,7 +24,9 @@ tl;dr: Audacity MAY tell the truth if they say they don't do anything with the d
 
 ## What about Tenacity? It was released after Audacity 3.0.2. Why not fork that instead?
 
-Tenacity [currently does not support ASIO integration](https://lists.sr.ht/~tenacity/tenacity-discuss/%3C003901d930e8%24cebed8a0%246c3c89e0%24%40comcast.net%3E). The answer to this question is subject to change if Tenacity does eventually get ASIO support (or more specifically, the ability to have users integrate it themselves since Tenacity can't distribute ASIO builds for the same reason that Audacity can't).
+Tenacity [originally did not support ASIO integration](https://lists.sr.ht/~tenacity/tenacity-discuss/%3C003901d930e8%24cebed8a0%246c3c89e0%24%40comcast.net%3E). [Tenacity supposedly has ASIO integration support](https://tenacityaudio.org/docs/_content/ASIO.html) now, but this can't be verified due to [the lack of documentation](https://codeberg.org/tenacityteam/tenacity/issues/145) since the process is significantly different from Audacity.
+
+The answer to this question is subject to change once Tenacity actually documents the process of building it with ASIO. Like Audacity, Tenacity can't distribute ASIO builds for the same reason that Audacity can't.
 
 ## Can I build this on Linux or Mac?
 
