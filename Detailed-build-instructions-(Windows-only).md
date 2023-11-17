@@ -2,7 +2,7 @@
 
 **(tl;dr: If you want to skip the history lesson and just get right to it, go to [#prerequisites](#prerequisites).)**
 
-Yes, I am aware that Audacity has an official Wiki (well, _had_, as the Wiki was removed entirely and https://wiki.audacityteam.org/ now redirects to https://support.audacityteam.org/troubleshooting/missing-features#audacity-wiki – oops!) both with normal build instructions, as well as instructions on how to make a build with ASIO support. As a matter of fact, there are several such Wikis and/or build pages, with contradictory information, missing steps, and builds that fail despite following everything step-by-step.
+Yes, I am aware that Audacity has an official Wiki (well, _had_, as the Wiki was removed entirely and https://wiki.audacityteam.org/ now redirects to https://support.audacityteam.org/troubleshooting/missing-features#audacity-wiki – oops!) both with normal build instructions, as well as instructions on how to make a build with ASIO support. As a matter of fact, there are several such Wikis and/or build pages, with inconsistent information, missing steps, and builds that fail despite following everything step-by-step.
 
 This is why this is here, to boil everything down and list step-by-step everything I had to do exactly to the letter. I hope this will be useful, as no such guide to this date is constructed this way. This is all of the information I gleamed from untangling the several different guides Audacity has put out, as well as information I had to learn on my own.
 
