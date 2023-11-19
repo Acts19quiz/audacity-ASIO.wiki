@@ -29,8 +29,8 @@ Tenacity [originally did not support ASIO integration](https://lists.sr.ht/~tena
 The entire timeline of this is rather muddy.
 
 1. [August 2021](https://github.com/tenacityteam/tenacity-legacy/pull/492): Tenacity got ASIO integration.
-1. [January 2023](https://lists.sr.ht/~tenacity/tenacity-discuss/%3C003901d930e8%24cebed8a0%246c3c89e0%24%40comcast.net%3E): Tenacity did not support ASIO integration.
-3. [February 2023](https://codeberg.org/tenacityteam/tenacity/issues/145): Tenacity got ASIO integration (again?).
+1. [January 2023](https://lists.sr.ht/~tenacity/tenacity-discuss/%3C003901d930e8%24cebed8a0%246c3c89e0%24%40comcast.net%3E): Tenacity did not support ASIO integration (it lost it?).
+3. [February 2023](https://codeberg.org/tenacityteam/tenacity/issues/145): Tenacity got ASIO integration (it got it back again?).
 
 Due to the conflicting information, [a lack of documentation](https://codeberg.org/tenacityteam/tenacity/issues/145#issuecomment-835400) (as demonstrated [here](https://tenacityaudio.org/docs/_content/ASIO.html)), and no way to personally verify ASIO compatibility outside of screenshots from 2021, it's hard to say if Tenacity has ASIO compatibility as of this moment (to say nothing of a lac of demonstrated steps on how to actually do it).
 
