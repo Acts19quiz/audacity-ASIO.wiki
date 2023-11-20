@@ -24,19 +24,9 @@ tl;dr: Audacity MAY tell the truth if they say they don't do anything with the d
 
 ## What about Tenacity? It was released after Audacity 3.0.2. Why not fork that instead?
 
-Tenacity [originally did not support ASIO integration](https://lists.sr.ht/~tenacity/tenacity-discuss/%3C003901d930e8%24cebed8a0%246c3c89e0%24%40comcast.net%3E). [Tenacity supposedly has ASIO integration support](https://tenacityaudio.org/docs/_content/ASIO.html) now, but this can't be verified due to [the lack of documentation](https://codeberg.org/tenacityteam/tenacity/issues/145) since the process is significantly different from Audacity.
+While there's a hard line in the same for Audacity (no more versions and updates past 3.0.2 are wanted), Tenacity is in a state of flux with constant updates. Therefore, a hard fork of Tenacity with proper labeling and file names would be pointless since it would be constantly out of date.
 
-The entire timeline of this is rather muddy.
-
-1. [August 2021](https://github.com/tenacityteam/tenacity-legacy/pull/492): Tenacity got ASIO integration.
-1. [January 2023](https://lists.sr.ht/~tenacity/tenacity-discuss/%3C003901d930e8%24cebed8a0%246c3c89e0%24%40comcast.net%3E): Tenacity did not support ASIO integration (it lost it?).
-3. [February 2023](https://codeberg.org/tenacityteam/tenacity/issues/145): Tenacity got ASIO integration (it got it back again?).
-
-Due to the conflicting information, [a lack of documentation](https://codeberg.org/tenacityteam/tenacity/issues/145#issuecomment-835400) (as demonstrated [here](https://tenacityaudio.org/docs/_content/ASIO.html)), and no way to personally verify ASIO compatibility outside of screenshots from 2021, it's hard to say if Tenacity has ASIO compatibility as of this moment (to say nothing of the lack of demonstrated steps on how to actually do it).
-
-Making things even muddier is the fact that Tenacity substantially changed how ASIO is meant to be handled. While Audacity's ASIO build steps are more or less the same from 2021 to now, Tenacity moved it over to the [PortAudio](https://www.portaudio.com/) third-party library. This made the Audacity build steps useless, and required an entirely new way to build PortAudio—which is yet the more difficiult because PortAudio is built automatically as part of the Tenacity build process with [Microsoft's vcpkg utility](https://github.com/microsoft/vcpkg). This further complicates both the process of modifying and building PortAudio manually, as well as any guides out there that happen to address building ASIO into PortAudio (outside of [this guide](https://www.portaudio.com/docs/v19-doxydocs/compile_windows_asio_msvc.html) from 2010 that's out of date and bears little relevancy to both Visual Studio today, as well as how Tenacity specifically handles PortAudio and ASIO).
-
-The answer to this is subject to change once clarity emerges from official Tenacity documentation.
+Build instructions with more information (and backstory) for Tenacity can be found at this Wiki, [[Tenacity: Detailed build instructions (Windows only)]].
 
 ## Can I build this on Linux or Mac?
 
