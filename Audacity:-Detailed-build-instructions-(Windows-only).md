@@ -1,4 +1,4 @@
-# Detailed build instructions (Windows only)
+# Audacity: Detailed build instructions (Windows only)
 
 **(tl;dr: If you want to skip the history lesson and just get right to it, go to [#prerequisites](#prerequisites).)**
 
