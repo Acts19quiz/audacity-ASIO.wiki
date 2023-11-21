@@ -20,9 +20,9 @@ With conflicting information and [a lack of documentation and demonstrated steps
 
 * Have a Windows operating system ([ASIO support is Windows-only](https://www.bluskysoftware.com/audacity/asio-and-audacity/)). Windows 10 64-bit is the minimum for [Visual Studio 2022](https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements).
   * NOTE: Despite Microsoft's misguided warning that Visual Studio doesn't support Windows 10 Enterprise LTSC, Visual Studio 2022 will work just fine on it.
-* Install [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/) (2022 or later). There are two additional component you need to select during installation (see below for IMPORTANT).
-  * IMPORTANT: After downloading but before clicking "Install", make sure to scroll down in the "Workloads" window and check "Desktop development with C++".
-  * IMPORTANT: You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
+* Install [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/) (2022 or later). There are two additional component you need to select during installation.
+  * After downloading but before clicking "Install", make sure to scroll down in the "Workloads" window and check "Desktop development with C++".
+  * You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
     * You can skip this step if you've previously installed [Git](https://gitforwindows.org/).
 * The [ASIO SDK](https://www.steinberg.net/asiosdk).
 
