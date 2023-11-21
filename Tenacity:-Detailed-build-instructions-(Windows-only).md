@@ -52,7 +52,7 @@ With conflicting information and [a lack of documentation and demonstrated steps
 1. Start Visual Studio. This time, if presented with the same welcome screen as before, select "Continue without code" instead of "Open a project or solution". From here, go to "File>Open>CMake...".
 2. Navigate to and open `C:\Code\audacity-ASIO\CMakeLists.txt`.
 3. Close the "What's New?" tab next to "CMakeLists.txt". We don't need it anymore.
-4. If you let the bottom console finish, you will get various errors. Unfortunately, we need to make a few changes in the code to rectify them. There's no point on waiting for the console to finish, so just go directly to the right hand search bar under "Solution Explorer", then search for "LabelGlyphHandle.cpp". Click on the result to bring up the file.
+4. If you let the bottom console finish, you'll get various errors. Unfortunately, we need to make a few changes in the code to rectify them. There's no point on waiting for the console to finish, so just go directly to the right hand search bar under "Solution Explorer", then search for "LabelGlyphHandle.cpp". Click on the result to bring up the file.
 5. Change the highlighted line as follows:
    1. `#include "../../../images/Cursors.h"`
    2. `#include "../../../../images/Cursors.h"`
@@ -61,6 +61,6 @@ With conflicting information and [a lack of documentation and demonstrated steps
    2. `#include "../../../../../images/Cursors.h"`
 7. Search for "portfile.cmake". We'll have to be careful here since there are multiple files with this name. The one we want is in "vcpkg>overlay>ports>portaudio>portfile.cmake". This time, we'll be adding a line as shown below:
    * `	-DPA_USE_ASIO=ON`
-8. Continue down the search results until you get to "vcpkg>ports>soundtouch>portfile.cmake". You'll have to scroll pretty far down. Make the following substitution:
+8. Continue down the search results until you get to "vcpkg>ports>soundtouch>portfile.cmake". You'll have to scroll pretty far down. Make the following substitution (the below lines are single lines of text):
    1. `    SHA512 c9d110b06cafb79968c94c4d206360b9ea9673d63eaf1470b097a39acf18b5b9cd53759f2656ff8963c6eee6a36fecdf1ea9aa7dc014fbf8bbee0dcfb8e4e438`
    2. `    SHA512 016717c9539acf8f59b74dc1e70a4ffe628f923db2d23a7d71d9544a6b23b5aa602d2cf3f18f990647d996b2ab46e53756e4eddee9e2e6539e1704e8fa5f3519`
