@@ -52,7 +52,7 @@ With conflicting information and [a lack of documentation and demonstrated steps
 1. Start Visual Studio. This time, if presented with the same welcome screen as before, select "Continue without code" instead of "Open a project or solution". From here, go to "File>Open>CMake...".
 2. Navigate to and open `C:\Code\audacity-ASIO\CMakeLists.txt`.
 3. Close the "What's New?" tab next to "CMakeLists.txt". We don't need it anymore.
-4. If you let the bottom console finish, you will get various errors. Unfortunately, we need to make a few changes in the code to rectify them. Go to the right hand search bar under "Solution Explorer" and search for "LabelGlyphHandle.cpp". Click on the result to bring up the file.
+4. If you let the bottom console finish, you will get various errors. Unfortunately, we need to make a few changes in the code to rectify them. There's no point on waiting for the console to finish, so just go directly to the right hand search bar under "Solution Explorer", then search for "LabelGlyphHandle.cpp". Click on the result to bring up the file.
 5. Change the highlighted line as follows:
    1. `#include "../../../images/Cursors.h"`
    2. `#include "../../../../images/Cursors.h"`
