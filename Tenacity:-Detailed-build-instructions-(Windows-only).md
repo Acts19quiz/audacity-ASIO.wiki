@@ -51,8 +51,9 @@ With conflicting information and [a lack of documentation and demonstrated steps
 
 1. Start Visual Studio. This time, if presented with the same welcome screen as before, select "Continue without code" instead of "Open a project or solution". From here, go to "File>Open>CMake...".
 2. Navigate to and open `C:\Code\audacity-ASIO\CMakeLists.txt`.
-3. Close the "What's New?" tab next to "CMakeLists.txt". We don't need it anymore.
-4. If you let the bottom console finish, you'll get various errors. Unfortunately, we need to make a few changes in the code to rectify them. There's no point on waiting for the console to finish, so just go directly to the right hand search bar under "Solution Explorer", then search for "LabelGlyphHandle.cpp". Click on the result to bring up the file.
+3. On the top toolbar, go to "Project>Cancel CMake Cache Generation".
+4. Close the "What's New?" tab next to "CMakeLists.txt". We don't need it anymore.
+4. Unfortunately, we need to make a few changes in the code to rectify them. There's no point on waiting for the console to finish, so just go directly to the right hand search bar under "Solution Explorer", then search for "LabelGlyphHandle.cpp". Click on the result to bring up the file.
 5. Change the highlighted line as follows:
    1. `#include "../../../images/Cursors.h"`
    2. `#include "../../../../images/Cursors.h"`
@@ -64,3 +65,12 @@ With conflicting information and [a lack of documentation and demonstrated steps
 8. Continue down the search results until you get to "vcpkg>ports>soundtouch>portfile.cmake". You'll have to scroll pretty far down. Make the following substitution (the below lines are single lines of text):
    1. `    SHA512 c9d110b06cafb79968c94c4d206360b9ea9673d63eaf1470b097a39acf18b5b9cd53759f2656ff8963c6eee6a36fecdf1ea9aa7dc014fbf8bbee0dcfb8e4e438`
    2. `    SHA512 016717c9539acf8f59b74dc1e70a4ffe628f923db2d23a7d71d9544a6b23b5aa602d2cf3f18f990647d996b2ab46e53756e4eddee9e2e6539e1704e8fa5f3519`
+9. [X]On the top bar that says `C++ IntelliSense information will refresh after gathering information from CMake. Cancel - Settings`, click "Cancel". You can also do this by going to "Project>Cancel CMake Cache Generation".
+10. [X]Now the top bar should say `C++ IntelliSense information may be out of date, generate the CMake cache to refresh. Generate Settings`. Click "Generate", or go to "Project>Configure Cache".
+11. Go to "CMake Overview Pages" on the list of tabs then click "Open CMake Settings Editor", or "Project>CMake Settings".
+12. We need to cancel the CMake generation again. Go to "Project>Cancel CMake Cache Generation".
+12. On the CMake Settings (`CMakeSettings.json`) screen, click the green + under "Configurations". Select "x86-Release" if you want to make a 32-bit version, or "x64-Release" if you want a 64-bit version. For the purposes of this guide, we'll be doing 64-bit.
+13. Scroll to the bottom, and select "Show advanced settings".
+14. Change "CMake generator:" to "Visual Studio 17 2022" (if using VS2022), or whatever is applicable.
+15. Scroll to the top, and change "Configuration type:" to "Release".
+16. Scroll back down, and under "CMake variables and cache", click "Save and generate CMake cache to load variables".
