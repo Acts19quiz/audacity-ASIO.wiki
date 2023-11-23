@@ -36,6 +36,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
   * IMPORTANT: "Python 3" is needed from "Individual components", as well. Search for it and select whichever one is the highest version number and matches your operating system architecture ("32-bit" or "64-bit").<br/>![Audacity_02](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/232bb44b-c1b3-4e5c-a593-d240d0d605df)
     * You can skip this step if you've previously installed [Python 3](https://www.python.org/downloads/). However, you need to check "Add python.exe to PATH" during installation (why this isn't the default for a development language is anyone's guess).
     * If you don't know what system architecture is, go to Windows Search and search for "About your PC". Whatever number your "System type" is, that's what you need.<br/>![Audacity_03](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/a93fc7c8-94f6-400a-9b84-1db3b61c521d)
+  * When you're done, go to the bottom right corner and click "Install".
 * The [ASIO SDK](https://www.steinberg.net/asiosdk).
 
 ## Instructions
@@ -44,7 +45,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 
 1. Start "Git Bash" (it should be a newly installed program and show up in a taskbar search).
 2. We'll now be downloading wxWidgets-Audacity and Audacity. Decide on a place where you want these things to be installed, ideally on a SSD. For the purposes of this guide, we'll be using `C:\Code`.
-3. Execute the following sequence of commands:
+3. Execute the following sequence of commands (let each command finish operating, i.e. the green text shows up, before inputting the next):
    1. `cd "C:/Code"` (substitute this directory for whatever directory you've set aside for these downloads)
    2. `git clone --depth 1 --branch v3.1.3-audacity --recurse-submodules https://github.com/audacity/wxwidgets`<br/>![Visual_Studio_004](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/c68cafaa-0125-42fd-ad1f-b4c4bcc50697)
    3. `git clone --depth 1 https://github.com/Acts19quiz/audacity-ASIO`
