@@ -18,12 +18,18 @@ With conflicting information and [a lack of documentation and demonstrated steps
 
 ## Prerequisites
 
-* Have a Windows operating system ([ASIO support is Windows-only](https://www.bluskysoftware.com/audacity/asio-and-audacity/)). Windows 10 64-bit is the minimum for [Visual Studio 2022](https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements).
+* Have a Windows operating system ([ASIO support is Windows-only](https://www.bluskysoftware.com/audacity/asio-and-audacity/)). Window 7 SP1 is the minimum for [Visual Studio 2019](https://learn.microsoft.com/en-us/visualstudio/releases/2019/system-requirements), and Windows 10 64-bit is the minimum for [Visual Studio 2022](https://learn.microsoft.com/en-us/visualstudio/releases/2022/system-requirements).
   * NOTE: Despite Microsoft's misguided warning that Visual Studio doesn't support Windows 10 Enterprise LTSC, Visual Studio 2022 will work just fine on it.
-* Install [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/) (2022 or later—2019 may have worked early in Tenacity's development, but no longer). There are two additional component you need to select during installation.
-  * After downloading but before clicking "Install", make sure to scroll down in the "Workloads" window and check "Desktop development with C++".
-  * You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
+* Install [Microsoft Visual Studio Community Edition](https://visualstudio.microsoft.com/) (2019 or later). There are four additional component you need to select during installation (see below for IMPORTANT).
+  * IMPORTANT: After downloading but before clicking "Install", make sure to scroll down in the "Workloads" window and check "Desktop development with C++".<br/>![Audacity_00](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/f25ea559-95d5-4c30-a291-b20781cf100d)
+  * IMPORTANT: You also need to go into "Individual components", and search for "Git for Windows". Click that to install it.
     * You can skip this step if you've previously installed [Git](https://gitforwindows.org/).
+  * IMPORTANT: "Python 3" is needed from "Individual components", as well. Search for it and select whichever one is the highest version number and matches your operating system architecture ("32-bit" or "64-bit").
+    * You can skip this step if you've previously installed [Python 3](https://www.python.org/downloads/). However, you need to check "Add python.exe to PATH" during installation (why this isn't the default for a development language is anyone's guess).
+    * If you don't know what system architecture is, go to Windows Search and search for "About your PC". Whatever number your "System type" is, that's what you need.<br/>![Audacity_03](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/a93fc7c8-94f6-400a-9b84-1db3b61c521d)
+  * IMPORTANT: Search for "C++ MFC for latest". You can select either "C++ MFC for latest v### build tools with Spectre Mitigations (x86 & x64)" (recommended) or "C++ MFC for latest v### build tools (x86 & x64)".
+    * This will automatically select "C++ ATL". You also need it, so let it stay.<br/>![Tenacity_00](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/3d1a987e-159a-4d7d-a1d0-2486e0add1cc)
+  * When you're done, go to the bottom right corner and click "Install".
 * The [ASIO SDK](https://www.steinberg.net/asiosdk).
 
 ## Instructions
@@ -32,7 +38,7 @@ With conflicting information and [a lack of documentation and demonstrated steps
 
 1. Start "Git Bash" (it should be a newly installed program and show up in a taskbar search).
 2. We'll now be downloading Tenacity. Decide on a place where you want it to be installed, ideally on a SSD. For the purposes of this guide, we'll be using `C:\Code`.
-3. Execute the following sequence of commands:
+3. Execute the following sequence of commands (it should look something like this):<br/>![Tenacity_01](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/427e72c8-454b-4919-9783-2708af4f7cc0)
    1. `cd "C:/Code"`
    2. `git clone --recurse-submodules https://codeberg.org/tenacityteam/tenacity`
    3. `cd tenacity`
@@ -51,9 +57,8 @@ With conflicting information and [a lack of documentation and demonstrated steps
 
 1. Start Visual Studio. This time, if presented with the same welcome screen as before, select "Continue without code" instead of "Open a project or solution". From here, go to "File>Open>CMake...".
 2. Navigate to and open `C:\Code\audacity-ASIO\CMakeLists.txt`.
-3. On the top toolbar, go to "Project>Cancel CMake Cache Generation".
-4. Close the "What's New?" tab next to "CMakeLists.txt". We don't need it anymore.
-4. Unfortunately, we need to make a few changes in the code to rectify them. There's no point on waiting for the console to finish, so just go directly to the right hand search bar under "Solution Explorer", then search for "LabelGlyphHandle.cpp". Click on the result to bring up the file.
+3. On the top toolbar, go to "Project>Cancel CMake Cache Generation". The bottom console should say `1> CMake generation canceled.`.
+4. Unfortunately, we need to make a few changes in the code to rectify them. We need to search the program for "LabelGlyphHandle.cpp". Click on the result to bring up the file.<br/>![Tenacity_02](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/4d12d430-367e-43d9-991d-2a6cbeaa0866)
 5. Change the highlighted line as follows:
    1. `#include "../../../images/Cursors.h"`
    2. `#include "../../../../images/Cursors.h"`
@@ -61,16 +66,18 @@ With conflicting information and [a lack of documentation and demonstrated steps
    1. `#include "../../../images/Cursors.h"`
    2. `#include "../../../../../images/Cursors.h"`
 7. Search for "portfile.cmake". We'll have to be careful here since there are multiple files with this name. The one we want is in "vcpkg>overlay>ports>portaudio>portfile.cmake". This time, we'll be adding a line as shown below:
-   * `	-DPA_USE_ASIO=ON`
-8. Continue down the search results until you get to "vcpkg>ports>soundtouch>portfile.cmake". You'll have to scroll pretty far down. Make the following substitution (the below lines are single lines of text):
+   * `	-DPA_USE_ASIO=ON`<br/>![Tenacity_03](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/bf938e3e-aa87-4824-8f8b-020d99e2a61a)
+8. If you're using Visual Studio 2019, search for "vcpkg\ports\soundtouch\portfile.cmake". If you're using Visual Studio 2022, continue down the prior search's results under "Solution Explorer" until you get to "vcpkg>ports>soundtouch>portfile.cmake". You'll have to scroll pretty far down. Make the following substitution (the below lines are single lines of text):<br/>![Tenacity_04](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/120b96c7-e21d-48a9-8513-1822f265ffa2)
    1. `    SHA512 c9d110b06cafb79968c94c4d206360b9ea9673d63eaf1470b097a39acf18b5b9cd53759f2656ff8963c6eee6a36fecdf1ea9aa7dc014fbf8bbee0dcfb8e4e438`
    2. `    SHA512 016717c9539acf8f59b74dc1e70a4ffe628f923db2d23a7d71d9544a6b23b5aa602d2cf3f18f990647d996b2ab46e53756e4eddee9e2e6539e1704e8fa5f3519`
-9. [X]On the top bar that says `C++ IntelliSense information will refresh after gathering information from CMake. Cancel - Settings`, click "Cancel". You can also do this by going to "Project>Cancel CMake Cache Generation".
-10. [X]Now the top bar should say `C++ IntelliSense information may be out of date, generate the CMake cache to refresh. Generate Settings`. Click "Generate", or go to "Project>Configure Cache".
-11. Go to "CMake Overview Pages" on the list of tabs then click "Open CMake Settings Editor", or "Project>CMake Settings".
-12. We need to cancel the CMake generation again. Go to "Project>Cancel CMake Cache Generation".
-12. On the CMake Settings (`CMakeSettings.json`) screen, click the green + under "Configurations". Select "x86-Release" if you want to make a 32-bit version, or "x64-Release" if you want a 64-bit version. For the purposes of this guide, we'll be doing 64-bit.
+9. On the upper bar that says 'C++ IntelliSense information may be out of date, generate the CMake cache to refresh. Generate Settings', click Generate.
+10. Go to "CMake Overview Pages" on the list of tabs then click "Open CMake Settings Editor", or alternatively click "Project>CMake Settings" on the toolbar.
+11. We need to cancel the CMake generation again. Go to "Project>Cancel CMake Cache Generation".
+12. On the CMake Settings (`CMakeSettings.json`) screen, click the green + under "Configurations". Select "x86-Release" if you want to make a 32-bit version, or "x64-Release" if you want a 64-bit version. For the purposes of this guide, we'll be doing 64-bit.<br/>![Audacity_09](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/6feedffe-5518-4556-bf24-1ecd4bd7fb45)
 13. Scroll to the bottom, and select "Show advanced settings".
-14. Change "CMake generator:" to "Visual Studio 17 2022" (if using VS2022), or whatever is applicable.
+14. Change "CMake generator:" to "Visual Studio 16 2019" (if using VS2019), "Visual Studio 17 2022" (if using VS2022), or whatever is applicable. If you're building a 64-bit version, make sure to select the "Win64" variant.
 15. Scroll to the top, and change "Configuration type:" to "Release".
-16. Scroll back down, and under "CMake variables and cache", click "Save and generate CMake cache to load variables".
+16. Click "Save and generate CMake cache to load variables". You might have to click it a second time to get the bottom console to start up.
+17. Scroll back down, and under "CMake variables and cache", click "Save and generate CMake cache to load variables". You might have to click it twice. Wait for the bottom console to say `CMake generation started for configuration: 'x64-Release'.` (or `x86-Release` if you're building the 32-bit version). If it says `x##-Debug` instead, cancel the CMake Generation and try again. Also make sure the build type is set to `x64-Release`/`x86-Release` (as shown in the below screenshot).<br/>![Tenacity_05](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/55407597-7063-49af-b7ba-924507bd7613)
+18. Wait for the bottom console to finish. The final line should be ``. If the icon in the bottom-left corner is still animated, that means it's still working.
+    * If you're coming over from building Audacity, the CMake generation will take a lot more time in Tenacity than in Audacity. The reason for this is more sub-programs that are automatically downloaded and built (i.e., wxWidgets, which is why you don't have to download and build it yourself).
