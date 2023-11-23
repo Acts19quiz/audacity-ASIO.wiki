@@ -38,7 +38,7 @@ With conflicting information and [a lack of documentation and demonstrated steps
 
 1. Start "Git Bash" (it should be a newly installed program and show up in a taskbar search).
 2. We'll now be downloading Tenacity. Decide on a place where you want it to be installed, ideally on a SSD. For the purposes of this guide, we'll be using `C:\Code`.
-3. Execute the following sequence of commands (it should look something like this):<br/>![Tenacity_01](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/427e72c8-454b-4919-9783-2708af4f7cc0)
+3. Execute the following sequence of commands (let each command finish operating, i.e. the green text shows up, before inputting the next):<br/>![Tenacity_01](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/427e72c8-454b-4919-9783-2708af4f7cc0)
    1. `cd "C:/Code"`
    2. `git clone --recurse-submodules https://codeberg.org/tenacityteam/tenacity`
    3. `cd tenacity`
@@ -79,5 +79,5 @@ With conflicting information and [a lack of documentation and demonstrated steps
 15. Scroll to the top, and change "Configuration type:" to "Release".
 16. Click "Save and generate CMake cache to load variables". You might have to click it a second time to get the bottom console to start up.
 17. Scroll back down, and under "CMake variables and cache", click "Save and generate CMake cache to load variables". You might have to click it twice. Wait for the bottom console to say `CMake generation started for configuration: 'x64-Release'.` (or `x86-Release` if you're building the 32-bit version). If it says `x##-Debug` instead, cancel the CMake Generation and try again. Also make sure the build type is set to `x64-Release`/`x86-Release` (as shown in the below screenshot).<br/>![Tenacity_05](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/55407597-7063-49af-b7ba-924507bd7613)
-18. Wait for the bottom console to finish. The final line should be ``. If the icon in the bottom-left corner is still animated, that means it's still working.
+18. Wait for the bottom console to finish. The final line should be ``. If the ![CMake_icon](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/341b3ffd-c858-49ea-bf0c-34cca09fe78e) icon in the bottom-left corner is still animated, that means it's still working.
     * If you're coming over from building Audacity, the CMake generation will take a lot more time in Tenacity than in Audacity. The reason for this is more sub-programs that are automatically downloaded and built (i.e., wxWidgets, which is why you don't have to download and build it yourself).
