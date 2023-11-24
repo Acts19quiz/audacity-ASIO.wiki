@@ -77,5 +77,30 @@ With conflicting information and [a lack of documentation and demonstrated steps
 13. Scroll to the top, and change "Configuration type:" to "Release".
 14. Save all of your changes by clicking the <sub>🖪</sub><sup>🖪</sup> icon in the toolbar, or pressing `Ctrl + Shift + S` on your keyboard.
 15. Change the build type from `x64-Debug` to `x64-Release`/`x86-Release` (as shown in the below screenshot).<br/>![Tenacity_05](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/55407597-7063-49af-b7ba-924507bd7613)
-16. Wait for the bottom console to finish. The final line should be ``. If the ![CMake_icon](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/341b3ffd-c858-49ea-bf0c-34cca09fe78e) icon in the bottom-left corner is still animated, that means it's still working.
+16. Wait for the bottom console to finish. The final line should be `1> CMake generation finished.`. If the ![CMake_icon](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/341b3ffd-c858-49ea-bf0c-34cca09fe78e) icon in the bottom-left corner is still animated, that means it's still working.
     * If you're coming over from building Audacity, the CMake generation will take a lot more time in Tenacity than in Audacity. The reason for this is more sub-programs that are automatically downloaded and built (i.e., wxWidgets, which is why you don't have to download and build it yourself).
+17. Go to "Build>Build All" (or Ctrl + Shift + B).
+18. Wait for the console to finish. It might take a few minutes (if the ![Visual_Studio_Compiling](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/f4527409-4571-4031-98a5-1f6c97ebfea6) icon is on the bottom info bar, wait and give it more time). If all goes well, it should end with:<br/>`Build All succeeded.`
+19. If you close Visual Studio and it asks if you want to save `Tenacity.sln`, click "No".
+
+### OPTIONAL: Building the Installer
+
+1. Download and install [Inno Setup 6](https://jrsoftware.org/isdl.php).
+2. Copy the `Release` folder from `C:\Code\tenacity\out\build\x64-Release\bin` to `C:\Code\tenacity\win\Inno_Setup_Wizard`.
+3. Launch Inno Setup.
+4. Select "Open an existing script file". Open the `C:\Code\tenacity\win\Inno_Setup_Wizard` directory. In the lower-right corner of the "Open" dialogue box, you should see a drop-down menu that says "Inno Setup Scripts (*.iss)". Click that and select "All Files".
+5. Select and open `tenacity.iss.in`.
+6. Unfortunately, we need to change more lines here since this is still a work in progress file that (over two years after splitting from Audacity) still hasn't been fully converted.
+7. Select "Build>Compile".
+
+## Using Tenacity-ASIO
+
+Congratulations, you have now built Tenacity with ASIO support (and labeling)! Welcome to your (possibly first) foray into the world of programming and building software. It isn't as easy as it's made out to be. There are several undocumented idiosyncrasies that aren't in any steps or guides that will absolutely cause build failures, and you have to solve them on your own with experimentation—but that's why this guide exists.
+
+Navigate to `C:\Code\tenacity\out\build\x64-Release\bin\Release` (substitute `x86` for `x64` if you built the 32-bit version) to see the fruits of your labour. For a simple solution, you can just copy "Tenacity.exe" into your current Audacity program directory, or you can also run it out of where it was built. To take advantage of ASIO features, you'll need one of two things:
+
+* [ASIO4ALL](https://asio4all.org/). You can install this without an ASIO-compatible audio interface or mixer just to verify that the ASIO functionality actually made it in your build. You can change your audio driver to "ASIO" from "MME", "Windows DirectSound", or "Windows WASAPI".<br/>![Audacity_11](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/7193d60e-6318-415e-8da3-f9fdad098318)
+* An [ASIO-compatible audio interface/mixer](https://forum.audacityteam.org/t/easy-way-for-audacity-to-use-asio/31446). If you have one, you don't need ASIO4ALL (and probably shouldn't install it).
+  * Note that if you go this route but don't have ASIO4ALL installed, ASIO won't be available as an option within Tenacity until you actually connect your interface to your PC via USB and turn it on.
+
+If you followed the optional instructions to build the installer with Inno Setup 6, you can find its output in `C:\Code\tenacity\win\Inno_Setup_Wizard\Output`.
