@@ -151,6 +151,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 12. Wait for the console to finish with `1> CMake generation finished.`.
 13. Click "Build>Build All".
 14. Wait for the console to finish. It might take a few minutes (if the ![Visual_Studio_Compiling](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/f4527409-4571-4031-98a5-1f6c97ebfea6) icon is on the bottom info bar, wait and give it more time). If all goes well, it should end with:<br/>`Build All succeeded.`
+15. If you close Visual Studio and it asks if you want to save `Audacity.sln`, click "No".
 
 ### OPTIONAL: Building the Installer
 
