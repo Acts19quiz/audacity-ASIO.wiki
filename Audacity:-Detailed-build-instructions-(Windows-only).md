@@ -170,7 +170,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 4. Download the [Audacity 3.0.2 manual](https://github.com/Acts19quiz/audacity-ASIO/files/13369083/Audacity-3.0.2-manual.zip). After extracting its contents, copy the `manual` directory to `C:\Code\audacity-ASIO\help`.
 5. Launch Inno Setup.
 6. Select "Open an existing script file". Look for and open `C:\Code\audacity-ASIO\win\Inno_Setup_Wizard\audacity.iss`.
-7. Select "Build>Compile". The final line should be:<br/>`*** Finished`.
+7. Select "Build>Compile". The final line should be:<br/>`*** Finished`
 
 ## Using Audacity-ASIO
 
