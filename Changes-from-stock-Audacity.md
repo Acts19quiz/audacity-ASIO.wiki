@@ -20,12 +20,3 @@ All of the following changes pertain solely to adding "ASIO" to program naming a
 `DefaultDirName={pf}\Audacity-ASIO`<br/>
 \win\audacity.rc<br/>
 `            VALUE "ProductName", "Audacity ASIO"// Acts 19 quiz`
-
-
-
-
-
-
-
-
-
