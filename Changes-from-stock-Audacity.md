@@ -5,7 +5,9 @@ All of the following changes pertain solely to adding "ASIO" to program naming a
 \src\menus\HelpMenus.cpp<br/>
 `         Command( wxT("About"), XXO("&About Audacity ASIO..."), FN(OnAbout),// Acts 19 quiz`<br/>
 \src\AboutDialog.cpp<br/>
-`   Verbatim("Audacity ASIO");// Acts 19 quiz`<br/>
+  * Add under `      << ProgramName`:<br/>
+  * `      << XO(" ASIO")// Acts 19 quiz`<br/>
+
 \src\HelpText.cpp<br/>
 `         << wxT("<center><h3>Audacity ASIO ")// Acts 19 quiz`<br/>
 \src\ProjectFileIO.cpp<br/>
