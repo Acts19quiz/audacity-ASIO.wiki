@@ -156,7 +156,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 
 ### OPTIONAL: Building the Installer
 
-NOTE: This is not possible for a 64-bit version of Audacity-ASIO. While you can build a 64-bit version of it, Team Audacity didn't plan or intend for it, so as a result, the installer creation scripts don't expect or allow it.
+NOTE: This is not possible for a 64-bit version of Audacity-ASIO. While [you can build a 64-bit version](https://forum.audacityteam.org/t/is-there-available-audacity-64-bit/49444/4) of it, Team Audacity didn't plan or intend for it, so as a result, the installer creation scripts don't expect or allow it.
 
 1. Download and install [Inno Setup 6](https://jrsoftware.org/isdl.php).
 2. Inno Setup needs more language files. For your convenience, you can download [this ZIP](https://github.com/Acts19quiz/audacity-ASIO/files/13369080/Languages.zip), extract the contents, and merge the `Language` directory into `C:\Program Files (x86)\Inno Setup 6`. The following files are included:
