@@ -31,3 +31,13 @@ Build instructions with more information (and backstory) for Tenacity can be fou
 ## Can I build this on Linux or Mac?
 
 You can try, but there's no reason to because Linux and Mac builds will never have ASIO support. [ASIO is a Windows-only audio API](https://www.bluskysoftware.com/audacity/asio-and-audacity/). Your new Linux build would have no new features over stock Audacity, and in fact would likely have issues. If you're using Linux or Mac, you're better off just using stock Audacity (or better yet, [Tenacity](https://tenacityaudio.org/) 😀).
+
+## Does this actually include ASIO support built-in?
+
+The short answer is no.
+
+The long answer is that no actually ASIO code is included. The stock Audacity code has been cleaned up in order to offer convenient references to ASIO to help distinguish it from vanilla Audacity 3.0.2. The primary reason is to detail the build instructions ([[Audacity: Detailed build instructions (Windows only)]]), of the which there are many different official sources of it with differing and/or incomplete instructions. This is absolutely everything you need to get everything going. The entire list of changes is also documented so that you can incorporate the changes into a version of Audacity (or [preferably Tenacity](https://codeberg.org/tenacityteam/tenacity)) of your choosing.
+
+So while no _actual_ ASIO code is included, the process of putting it in is clearly detailed, and the end result will end up looking much nicer with all of the additions to the code. It's a ready-to-go package.
+
+Just to reiterate it again: Distributing actual binaries (compiled builds) of Audacity with ASIO code violates the licensing terms of both Audacity/Tenacity (GPL v2) and Steinberg's own licensing terms.
