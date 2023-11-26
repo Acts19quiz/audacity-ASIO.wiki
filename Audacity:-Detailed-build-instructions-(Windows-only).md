@@ -57,6 +57,7 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 2. Click "Open a project or solution".
 3. Select `C:\Code\wxwidgets\build\msw\wx_vc16.sln`, or `wx_vc16.sln` wherever you extracted the wxWidgets-Audacity source.
 4. Change the build type from "Debug" to "DLL Release".<br/>![Audacity_06](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/9044c3ce-119a-4171-8127-ad301b73f593)
+   * OPTIONAL: If you want to build a 64-bit version of Audacity-ASIO, change the build type from `Win32` to `x64`. It's set by default to build a 32-bit version of the wxWidgets DLLs.
 5. Select "Build>Build Solution".
    * If everything goes well, the final line in the bottom console should be:<br/>`========== Build: 24 succeeded, 0 failed, 0 up-to-date, 0 skipped ==========`.
 
@@ -75,9 +76,9 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
 2. Navigate to and open `C:\Code\audacity-ASIO\CMakeLists.txt`.
 3. When the "CMake in Visual Studio" page loads, click "Open the CMake Settings Editor".<br/>![Audacity_08](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/f7464ed4-c80b-4065-b04c-987178a50b09)
    * If the "CMake in Visual Studio" page doesn't load for whatever reason, continue by going to the top Visual Studio toolbar and clicking "Project>CMake Settings".
-4. On the CMake Settings (`CMakeSettings.json`) screen, click the green + under "Configurations", then select "x86-Release".<br/>![Audacity_09](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/6feedffe-5518-4556-bf24-1ecd4bd7fb45)
+4. On the CMake Settings (`CMakeSettings.json`) screen, click the green + under "Configurations", then select either "x86-Release" for a 32-bit build, or "x64-Release" for a 64-bit build.<br/>![Audacity_09](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/6feedffe-5518-4556-bf24-1ecd4bd7fb45)
 5. Scroll to the bottom, and select "Show advanced settings".
-6. Change "CMake generator:" to "Visual Studio 16 2019" (if using VS2019), "Visual Studio 17 2022" (if using VS2022), or whatever is applicable.
+6. Change "CMake generator:" to "Visual Studio 16 2019" (if using VS2019), "Visual Studio 17 2022" (if using VS2022), or whatever is applicable. If you're building a 64-bit version, make sure to select the "Win64" variant.
 7. Scroll to the top, and change "Configuration type:" to "Release".
 8. Click "Edit JSON". When it asks if you want to save changes, click "Save".
 9. You should see something that looks like this:
@@ -146,8 +147,8 @@ Period release information for Audacity 3.0.2 can (or could) be found here:
     ]
 }
 ```
-11. Change the build type from "x64-Debug" to "x86-Release".<br/>![Audacity_10](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/7bbd8a48-c60c-4073-bbe9-1d1d7d6f544c)
-    * If "x64-Debug" is the only option, let the console finish until it says `CMake Error` with a red X (this step addresses this error). "x86-Release" should be an option at that point.
+11. Change the build type from "x64-Debug" to "x86-Release" (for 32-bit) or "x64-Release" (for 64-bit).<br/>![Audacity_10](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/7bbd8a48-c60c-4073-bbe9-1d1d7d6f544c)
+    * If "x64-Debug" is the only option, let the console finish until it says `CMake Error` with a red X (this step addresses this error). "x86-Release" or "x64-Release" should be an option at that point.
 12. Wait for the console to finish with `1> CMake generation finished.`.
 13. Click "Build>Build All".
 14. Wait for the console to finish. It might take a few minutes (if the ![Visual_Studio_Compiling](https://github.com/Acts19quiz/audacity-ASIO/assets/63941237/f4527409-4571-4031-98a5-1f6c97ebfea6) icon is on the bottom info bar, wait and give it more time). If all goes well, it should end with:<br/>`Build All succeeded.`
