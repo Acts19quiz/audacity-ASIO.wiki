@@ -2,6 +2,9 @@
 
 All of the following changes pertain solely to adding "ASIO" to program naming and labeling.
 
+\images\ASIO-compatible-logo-Steinberg-TM-BW_r136Strongy200.png
+> New file.
+
 \images\AudacityLogoWithName.xpm
 > Add ASIO logo in accordance with Steinberg's logo policy.
 
