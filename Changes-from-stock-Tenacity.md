@@ -23,10 +23,23 @@ Some changes are necessary to compile, while others are for ASIO-specific labeli
 
 ### Optional ASIO Labeling
 
+\images\TenacityLogoWithName.xpm
+> Add ASIO logo in accordance with Steinberg's logo policy.
+
 \src\menus\HelpMenus.cpp<br/>
 `              Command( wxT("About"), XXO("&About Tenacity ASIO..."), FN(OnAbout), AlwaysEnabledFlag )// Acts 19 quiz`<br/>
 \src\AboutDialog.cpp<br/>
 `      << ProgramName + " ASIO"// Acts 19 quiz`<br/>
+  * Add under `      << XO("\'Audacity\' is a registered trademark of MuseCY SM Ltd")`:
+  * ```
+      << wxT("<p><br>")// Acts 19 quiz
+      << XO("\'ASIO\' (Audio Stream I/O) is a registered trademark of Steinberg Media Technologies GmbH")// Acts 19 quiz
+    ```
+
+\src\AllThemeResources.h<br/>
+  1. `#define LOGOWITHNAME_WIDTH 506`
+  2. `#define LOGOWITHNAME_WIDTH 721// Acts 19 quiz`
+
 \srx\HelpText.cpp<br/>
 `         << XO("Welcome to Tenacity ASIO!")// Acts 19 quiz`<br/>
 `         << XO("You are using Tenacity ASIO %s. Tenacity is a fork of Audacity").Format(TENACITY_VERSION_STRING)// Acts 19 quiz`<br/>
