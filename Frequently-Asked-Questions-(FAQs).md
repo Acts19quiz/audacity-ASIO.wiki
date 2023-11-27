@@ -24,7 +24,7 @@ tl;dr: Audacity MAY tell the truth if they say they don't do anything with the d
 
 ## What about Tenacity? It was released after Audacity 3.0.2. Why not fork that instead?
 
-While there's a hard line in the same for Audacity (no more versions and updates past 3.0.2 are wanted), Tenacity is in a state of flux with constant updates. Therefore, a hard fork of Tenacity with proper labeling and file names would be pointless since it would be constantly out of date.
+While there's a hard line in the sand for Audacity (no more versions and updates past 3.0.2 are wanted), Tenacity is in a state of flux with constant updates. Therefore, a hard fork of Tenacity with proper labeling and file names would be pointless since it would be constantly out of date.
 
 Build instructions with more information (and backstory) for Tenacity can be found at this Wiki, [[Tenacity: Detailed build instructions (Windows only)]].
 
