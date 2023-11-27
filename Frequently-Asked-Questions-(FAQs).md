@@ -12,7 +12,7 @@ What's the number one rule in business information and investigation? Follow the
   * Apple (Ironic [they would run afoul](https://ar.al/2021/08/08/apple-is-trying-to-redefine-what-it-means-to-violate-your-privacy-we-must-not-let-it/) of this considering [Apple's own marketing](http://youtu.be/d1vmePWngd8) painting itself as privacy first when it's clearly as bad or worse than anyone else. When a company says, “We care about your privacy,” that's when you know they're collecting your information, your privacy is of zero concern other than to market and secure your trust, and you need to run. Article courtesy of Aral Balkan of [better.fyi](https://better.fyi/) fame.)
   * Facebook/Instagram/Meta/Threads
   * Google/DoubleClick (IP addresses and other personally identifiable information Google gathers [never gets innocent people accused of crimes](https://www.nytimes.com/interactive/2019/04/13/us/google-location-tracking-police.html), no siree Bob)
-  * Microsoft/Bing (DuckDuckDuck is privacy-focused in protecting your search and browser history… up to the point that it serves their commercial interest to do so, in this case [an exclusivity deal with Microsoft](http://youtu.be/CYYEwNc8Eaw?t=529) allowing their tracking clean through)
+  * Microsoft/Bing (DuckDuckDuck is privacy-focused in protecting your search and browser history… up to the point that it serves their “business” interests to do so, in this case [an exclusivity deal with Microsoft](http://youtu.be/CYYEwNc8Eaw?t=529) allowing their tracking clean through)
   * Twitter/X
   * and etc.
 
