@@ -40,4 +40,4 @@ The long answer is that no actually ASIO code is included. The stock Audacity co
 
 So while no _actual_ ASIO code is included, the process of putting it in is clearly detailed, and the end result will end up looking much nicer with all of the additions to the code. It's a ready-to-go package.
 
-Just to reiterate it again: Distributing actual binaries (compiled builds) of Audacity with ASIO code violates the licensing terms of both Audacity/Tenacity (GPL v2) and Steinberg's own licensing terms.
+Just to reiterate it: Distributing actual binaries (compiled builds) of Audacity with ASIO code violates the licensing terms of both Audacity/Tenacity (GPL v2) and Steinberg's own licensing terms.
