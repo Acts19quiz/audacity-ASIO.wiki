@@ -48,7 +48,7 @@ We're going to create a real world-based fictitious scenario: Let's take a popul
 * This could potentially extend to advertisements of unrelated third party tools or services.
 * Maybe targeted advertisements, as well. I.e., profiling, knowing, and understanding your browsing, search, and link/ad clicking history.
 * The GIMP and FOSS communities would protest, with many of them (including said professional developers) leaving elsewhere to fork off GIMP into a new user-focused and user-friendly project.
-* The majority of users would continue to use the original program, GIMP, because they just use the program, don't read the terms of service (like the vast majority of PC users), and don't keep up on tech news.
+* The majority of users would continue to use the original program, GIMP, because they just use the program, never read the terms of service (like the vast majority of PC users), are likely on auto-update and immediately get added to the statistics of people that ‘installed and used v3.3 without issue’ (and probably didn't even get served the new TOS, let alone read it), aren't aware a new telemetry- and analytics-free fork exists (to say anything of being aware it was added in the first place), and don't keep up on tech news.
 
 (Just to clarify, I enjoy GIMP and think it's fantastic. Their team is classy. I'm using it purely as a fictitious illustration showing what can go wrong with FOSS projects going commercial or business-like. It is by no means reflective of how I view GIMP or its contributors today.)
 
