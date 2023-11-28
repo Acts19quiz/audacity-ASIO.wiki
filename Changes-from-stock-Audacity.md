@@ -11,24 +11,24 @@ All of the following changes pertain solely to adding "ASIO" to program naming a
 \src\menus\HelpMenus.cpp<br/>
 `         Command( wxT("About"), XXO("&About Audacity ASIO..."), FN(OnAbout),// Acts 19 quiz`<br/>
 \src\AboutDialog.cpp<br/>
-  * Add under `      << ProgramName`:
-  * `      << XO(" ASIO")// Acts 19 quiz`
-  * Under:
-  * ```
+* Add under `      << ProgramName`:
+* `      << XO(" ASIO")// Acts 19 quiz`
+* Under:
+* ```
       << XO("The name %s is a registered trademark of Dominic Mazzoni.")
          .Format( Verbatim("<b>%s</b>").Format( ProgramName ) )
       << wxT("<br><br>")
-    ```
-  * Add:
-  * ```
+  ```
+* Add:
+* ```
       << wxT("&nbsp; &nbsp; ")// Acts 19 quiz
       << XO("<b>ASIO</b> (Audio Stream I/O) is a registered trademark of Steinberg Media Technologies GmbH.")// Acts 19 quiz
       << wxT("<br><br>")// Acts 19 quiz
-    ```
+  ```
 
 \src\AllThemeResources.h<br/>
-  1. `#define LOGOWITHNAME_WIDTH 506`
-  2. `#define LOGOWITHNAME_WIDTH 721// Acts 19 quiz`
+1. `#define LOGOWITHNAME_WIDTH 506`
+2. `#define LOGOWITHNAME_WIDTH 721// Acts 19 quiz`
 
 \src\HelpText.cpp<br/>
 `         << wxT("<center><h3>Audacity ASIO ")// Acts 19 quiz`<br/>
