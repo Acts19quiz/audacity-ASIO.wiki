@@ -36,7 +36,7 @@ Now that Audacity and Muse Group's new terms of service permit data collection f
 
 ## That sounds farfetched. Can you really add all of that to an open source project?
 
-Unfortunately, yes. That's why sources, links, and other citations exists. Case in point: Chromium is open source and the basis for Google Chrome, and Android is based off of a Linux kernel. Would you consider Google/DoubleClick a bastion of user privacy and protection?
+Unfortunately, yes. That's why sources, links, and other citations exist. Case in point: Chromium is open source and the basis for Google Chrome, and Android is based off of a Linux kernel. Would you consider Google/DoubleClick a bastion of user privacy and protection?
 
 We're going to create a real world-based fictitious scenario: Let's take a popular open source program, GIMP. It's a well known free, open source image editor that's available on multiple computer operating systems. Doubtlessly several professional software developers contribute to it on their own time. It's been free of major controversy since its inception. Let's say a corporate conglomerate or business buys it out. Our fictitious company will be Koral (a reference to Pearl from Stephen Hillenburg's hit series, who used and immediately abandoned the phrase, which was supposed to mean something ‘cool’). Koral will be a company and corporate entity that makes all kinds of art and graphical programs and utilities. What would be the result of this buyout, besides some of GIMP's developers lining their pockets?
 
